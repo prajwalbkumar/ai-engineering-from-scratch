@@ -23,3 +23,9 @@ if torch.backends.mps.is_available():
     gpu_time = time.time() - start
     print(f"GPU: {gpu_time:.3f}s")
     print(f"Speedup: {cpu_time / gpu_time:.0f}x")
+
+budget = torch.mps.recommended_max_memory()
+
+print(f"Recommended GPU Memory budget: {budget /1e9:.2f} GB")
+print(f"FP16 weights-only estimate: {budget // 2:,} parameters")
+print(f"With half the budget reserved: {budget // 4:,} parameters")
